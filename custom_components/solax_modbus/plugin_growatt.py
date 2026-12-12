@@ -991,7 +991,7 @@ NUMBER_TYPES = [
     GrowattModbusNumberEntityDescription(
         # Persistent value, only used when 30410 is enabled
         name="AC Charge Max Power VPP",
-        key="ac_charge_max_power_vpp",
+        key="vpp_ac_charge_max_power",
         register=30215,
         register_data_type=REGISTER_U16,
         fmt="i",
@@ -1011,7 +1011,7 @@ NUMBER_TYPES = [
     GrowattModbusNumberEntityDescription(
         # Non persistent value to limit EEPROM writes, only used when 30410 is enabled. Lowest value of 30215 and 20316 is taken.
         name="AC Charge Max Power 2 VPP",
-        key="ac_charge_max_power_2_vpp",
+        key="vpp_ac_charge_max_power_2",
         register=30216,
         register_data_type=REGISTER_U16,
         fmt="i",
@@ -1098,7 +1098,7 @@ NUMBER_TYPES = [
     ),
     GrowattModbusNumberEntityDescription(
         name="VPP Time",
-        key="vpp_time_vpp",
+        key="vpp_time",
         register=30408,
         fmt="i",
         native_min_value=0,
@@ -1113,7 +1113,7 @@ NUMBER_TYPES = [
     ),
     GrowattModbusNumberEntityDescription(
         name="VPP Power",
-        key="vpp_power_vpp",
+        key="vpp_power",
         register=30409,
         fmt="i",
         native_min_value=-100,
@@ -1487,7 +1487,7 @@ SELECT_TYPES = [
     ###
     GrowattModbusSelectEntityDescription(
         name="VPP Status",
-        key="vpp_status_vpp",
+        key="vpp_status",
         register=30100,
         option_dict={
             0: "Disabled",
@@ -1573,7 +1573,7 @@ SELECT_TYPES = [
     ),
     GrowattModbusSelectEntityDescription(
         name="VPP Remote Control",
-        key="vpp_remote_control_vpp",
+        key="vpp_remote_control",
         register=30407,
         option_dict={
             0: "Disabled",
@@ -2368,7 +2368,7 @@ SENSOR_TYPES: list[GrowattModbusSensorEntityDescription] = [
         icon="mdi:information",
     ),
     GrowattModbusSensorEntityDescription(
-        key="vpp_status_vpp",
+        key="vpp_status",
         register=30100,
         scale={
             0: "Disabled",
@@ -2439,7 +2439,7 @@ SENSOR_TYPES: list[GrowattModbusSensorEntityDescription] = [
         internal=True,
     ),
     GrowattModbusSensorEntityDescription(
-        key="ac_charge_max_power_vpp",
+        key="vpp_ac_charge_max_power",
         register=30215,
         scale=0.1,
         register_data_type=REGISTER_U16,
@@ -2449,7 +2449,7 @@ SENSOR_TYPES: list[GrowattModbusSensorEntityDescription] = [
         internal=True,
     ),
     GrowattModbusSensorEntityDescription(
-        key="ac_charge_max_power_2_vpp",
+        key="vpp_ac_charge_max_power_2",
         register=30216,
         scale=0.1,
         register_data_type=REGISTER_U16,
@@ -2521,7 +2521,7 @@ SENSOR_TYPES: list[GrowattModbusSensorEntityDescription] = [
         internal=True,
     ),
     GrowattModbusSensorEntityDescription(
-        key="vpp_remote_control_vpp",
+        key="vpp_remote_control",
         register=30407,
         scale={
             0: "Disabled",
@@ -2532,7 +2532,7 @@ SENSOR_TYPES: list[GrowattModbusSensorEntityDescription] = [
         internal=True,
     ),
     GrowattModbusSensorEntityDescription(
-        key="vpp_time_vpp",
+        key="vpp_time",
         register=30408,
         device_group="vpp",
         allowedtypes=VPP,
@@ -2540,7 +2540,7 @@ SENSOR_TYPES: list[GrowattModbusSensorEntityDescription] = [
         internal=True,
     ),
     GrowattModbusSensorEntityDescription(
-        key="vpp_power_vpp",
+        key="vpp_power",
         register=30409,
         register_data_type=REGISTER_S16,
         device_group="vpp",
@@ -10269,7 +10269,7 @@ SENSOR_TYPES: list[GrowattModbusSensorEntityDescription] = [
     ),
     GrowattModbusSensorEntityDescription(
         name="Battery Status VPP",
-        key="battery_operating_status_vpp",
+        key="battery_operating_status_VPP",
         register=31001,
         scale={
             0: "Standby",
